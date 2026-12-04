@@ -1,6 +1,9 @@
 package tw.focuslock.app.ui.screens
 
+import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -33,6 +36,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.listSaver
@@ -43,6 +47,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
@@ -55,6 +61,7 @@ import tw.focuslock.app.data.DEFAULT_PRESETS
 import tw.focuslock.app.data.MAX_LIMIT_MINUTES
 import tw.focuslock.app.ui.MainViewModel
 import tw.focuslock.app.ui.components.SectionHeader
+import tw.focuslock.app.util.AppLanguage
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -63,6 +70,9 @@ fun SettingsScreen(vm: MainViewModel, onBack: () -> Unit, onGuide: () -> Unit, o
   val settings = config.settings
   var showPrivacy by rememberSaveable { mutableStateOf(false) }
   var editPresets by rememberSaveable { mutableStateOf(false) }
+  var pickLanguage by rememberSaveable { mutableStateOf(false) }
+  val context = LocalContext.current
+  val language = remember { AppLanguage.current(context) }
 
   Scaffold(
     topBar = {
@@ -86,11 +96,16 @@ fun SettingsScreen(vm: MainViewModel, onBack: () -> Unit, onGuide: () -> Unit, o
           .padding(innerPadding)
           .padding(bottom = 24.dp),
       ) {
+        SectionHeader(stringResource(R.string.settings_section_general))
+        Group {
+          NavItem(stringResource(R.string.settings_language), languageName(language)) { pickLanguage = true }
+        }
+
         SectionHeader(stringResource(R.string.settings_section_time))
         Group {
           NavItem(
             stringResource(R.string.settings_presets),
-            stringResource(R.string.settings_presets_desc, settings.quickChoices.joinToString("／"), settings.defaultChoice),
+            stringResource(R.string.settings_presets_desc, settings.quickChoices.joinToString(stringResource(R.string.list_separator)), settings.defaultChoice),
           ) { editPresets = true }
         }
 
@@ -142,6 +157,18 @@ fun SettingsScreen(vm: MainViewModel, onBack: () -> Unit, onGuide: () -> Unit, o
     )
   }
 
+  if (pickLanguage) {
+    val activity = LocalActivity.current
+    LanguageDialog(
+      selected = language,
+      onDismiss = { pickLanguage = false },
+      onPick = { choice ->
+        pickLanguage = false
+        activity?.let { AppLanguage.set(it, choice) }
+      },
+    )
+  }
+
   if (showPrivacy) {
     AlertDialog(
       onDismissRequest = { showPrivacy = false },
@@ -171,6 +198,46 @@ private fun NavItem(title: String, body: String?, onClick: () -> Unit) {
     trailingContent = { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null) },
     colors = ListItemDefaults.colors(containerColor = Color.Transparent),
     modifier = Modifier.clickable(onClick = onClick),
+  )
+}
+
+@Composable
+private fun languageName(choice: AppLanguage.Choice): String = stringResource(
+  when (choice) {
+    AppLanguage.Choice.SYSTEM -> R.string.language_system
+    AppLanguage.Choice.ZH_TW -> R.string.language_zh_tw
+    AppLanguage.Choice.EN -> R.string.language_en
+  },
+)
+
+/** Follow the phone, or always use Traditional Chinese or English. */
+@Composable
+private fun LanguageDialog(
+  selected: AppLanguage.Choice,
+  onDismiss: () -> Unit,
+  onPick: (AppLanguage.Choice) -> Unit,
+) {
+  AlertDialog(
+    onDismissRequest = onDismiss,
+    title = { Text(stringResource(R.string.settings_language)) },
+    text = {
+      Column(Modifier.selectableGroup()) {
+        AppLanguage.Choice.entries.forEach { choice ->
+          Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier
+              .fillMaxWidth()
+              .selectable(selected = choice == selected, role = Role.RadioButton) { onPick(choice) }
+              .padding(vertical = 4.dp),
+          ) {
+            RadioButton(selected = choice == selected, onClick = null)
+            Text(languageName(choice), Modifier.padding(start = 16.dp, top = 8.dp, bottom = 8.dp))
+          }
+        }
+      }
+    },
+    confirmButton = {},
+    dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) } },
   )
 }
 

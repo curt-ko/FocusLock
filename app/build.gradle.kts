@@ -15,14 +15,14 @@ android {
     minSdk = 26
     // Android 16 (One UI 8).
     targetSdk = 36
-    versionCode = 1
-    versionName = "1.0.0"
+    versionCode = 2
+    versionName = "1.1.0"
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
 
-  // The app is Traditional Chinese only: drop every other locale that libraries bring in.
+  // Traditional Chinese and English: drop every other locale that libraries bring in.
   androidResources {
-    localeFilters += listOf("zh-rTW")
+    localeFilters += listOf("zh-rTW", "en")
   }
 
   buildTypes {

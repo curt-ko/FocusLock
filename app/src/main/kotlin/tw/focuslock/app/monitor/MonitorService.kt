@@ -9,6 +9,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.ServiceInfo
+import android.content.res.Configuration
 import android.os.Build
 import android.os.PowerManager
 import android.os.SystemClock
@@ -40,6 +41,7 @@ import tw.focuslock.app.FocusLockApp
 import tw.focuslock.app.app
 import tw.focuslock.app.overlay.OverlayActions
 import tw.focuslock.app.overlay.OverlayController
+import tw.focuslock.app.util.AppLanguage
 import tw.focuslock.app.util.Permissions
 import tw.focuslock.app.util.formatDuration
 
@@ -94,6 +96,17 @@ class MonitorService : LifecycleService(), OverlayActions {
         Intent.ACTION_SCREEN_ON, Intent.ACTION_USER_PRESENT -> startLoopIfNeeded()
       }
     }
+  }
+
+  override fun attachBaseContext(base: Context) {
+    super.attachBaseContext(AppLanguage.wrap(base))
+  }
+
+  /** The app language changed (Android 13+): rename the channel and redraw the notifications. */
+  override fun onConfigurationChanged(newConfig: Configuration) {
+    super.onConfigurationChanged(newConfig)
+    Notifications.createChannels(this)
+    updateNotification(force = true)
   }
 
   override fun onCreate() {

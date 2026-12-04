@@ -50,6 +50,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -61,7 +62,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.foundation.clickable
 import java.text.SimpleDateFormat
 import java.util.Date
-import java.util.Locale
 import tw.focuslock.app.R
 import tw.focuslock.app.data.UsageStatsRepository
 import tw.focuslock.app.ui.MainViewModel
@@ -284,8 +284,9 @@ private fun WeekChart(days: List<Pair<Long, Long>>) {
   val todayColor = MaterialTheme.colorScheme.tertiary
   val trackColor = MaterialTheme.colorScheme.surfaceContainerHighest
   val max = (days.maxOfOrNull { it.second } ?: 0L).coerceAtLeast(60_000L)
-  val labels = remember(days) {
-    val format = SimpleDateFormat("EEEEE", Locale.TRADITIONAL_CHINESE)
+  val locale = LocalConfiguration.current.locales[0]
+  val labels = remember(days, locale) {
+    val format = SimpleDateFormat("EEEEE", locale)
     days.map { format.format(Date(it.first)) }
   }
   Column(Modifier.semantics { contentDescription = description }) {

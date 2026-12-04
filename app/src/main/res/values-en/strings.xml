@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- English. Used when the phone (or the in-app language setting) is English. -->
+<resources>
+    <string name="app_slogan">Your phone is not that fun</string>
+
+    <!-- Common -->
+    <string name="action_back">Back</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_ok">OK</string>
+    <string name="action_save">Save</string>
+    <string name="profile_not_supported">FocusLock only works for the main user. Copies in Dual Messenger or Secure Folder don\'t run.</string>
+    <string name="action_settings">Settings</string>
+    <string name="action_search">Search apps</string>
+    <string name="action_clear">Clear</string>
+    <string name="minutes_short">%1$d min</string>
+    <string name="hours_minutes">%1$d h %2$d min</string>
+    <string name="hours_only">%1$d h</string>
+    <string name="less_than_minute">Under 1 min</string>
+    <string name="times_count">%1$d</string>
+    <string name="list_separator">" / "</string>
+
+    <!-- Onboarding and permissions -->
+    <string name="onboarding_title">Welcome to FocusLock</string>
+    <string name="onboarding_body">Put a time limit on the apps that distract you. Each time you open one, decide first how long to use it, and you\'ll be reminded to leave when time is up.</string>
+    <string name="onboarding_privacy">All data stays on this phone. FocusLock has no internet permission and never uploads anything.</string>
+    <string name="onboarding_permissions">Permissions</string>
+    <string name="onboarding_permissions_desc">Turn on the items below so FocusLock can work.</string>
+    <string name="perm_usage_title">Usage access</string>
+    <string name="perm_usage_desc">Used to tell which app is open and to count usage time.</string>
+    <string name="perm_overlay_title">Appear on top</string>
+    <string name="perm_overlay_desc">Shows the \"How long?\" and \"Time\'s up\" panels when you open a limited app.</string>
+    <string name="perm_notification_title">Notifications</string>
+    <string name="perm_notification_desc">Shows the protection status and a countdown of the time left.</string>
+    <string name="perm_battery_title">Ignore battery optimization</string>
+    <string name="perm_battery_desc">Keeps power saving (such as Samsung\'s \"Sleeping apps\") from closing FocusLock. Very important.</string>
+    <string name="perm_required">Required</string>
+    <string name="perm_recommended">Recommended</string>
+    <string name="perm_granted">Allowed</string>
+    <string name="perm_grant">Allow</string>
+    <string name="onboarding_start">Get started</string>
+    <string name="onboarding_need_required">Turn on the two required permissions first</string>
+
+    <!-- Home -->
+    <string name="home_status_ok">Protecting</string>
+    <string name="home_status_ok_desc">When you open an app on the list, you\'ll be asked how long to use it first.</string>
+    <string name="home_status_paused">Protection paused</string>
+    <string name="home_status_paused_desc">No apps are being limited right now.</string>
+    <string name="home_status_problem">Needs attention</string>
+    <string name="home_status_problem_desc">A permission is missing, so FocusLock can\'t work. Tap to fix.</string>
+    <string name="home_status_battery">Tip: keep FocusLock from sleeping</string>
+    <string name="home_status_battery_desc">Power saving may stop FocusLock in the background. Tap to set up.</string>
+    <string name="home_master_switch">Enable FocusLock</string>
+    <string name="home_today">Today</string>
+    <string name="home_today_usage">Usage time</string>
+    <string name="home_today_opens">Opens</string>
+    <string name="home_list_title">Limited apps</string>
+    <string name="home_list_desc">Choose a time before using these apps</string>
+    <string name="home_app_summary">Today %1$s · opened %2$d×</string>
+    <string name="home_add_app">Add app</string>
+    <string name="home_empty_title">No limited apps yet</string>
+    <string name="home_empty_desc">Add the apps you can\'t stop scrolling. From then on, you\'ll choose a time each time you open them.</string>
+    <string name="home_detail_placeholder">Select an app to see its usage</string>
+    <string name="app_uninstalled">(Uninstalled)</string>
+
+    <!-- Pause -->
+    <string name="pause_title">Pause</string>
+    <string name="pause_dialog_title">Pause for how long?</string>
+    <string name="pause_dialog_desc">Limited apps open freely during this time. Protection resumes on its own.</string>
+    <string name="pause_until_tonight">Until the end of today</string>
+    <string name="pause_active_title">Paused</string>
+    <string name="pause_active_desc">Resumes at %1$s. Limited apps open freely until then.</string>
+    <string name="pause_resume_now">Resume now</string>
+    <string name="notif_paused_title">FocusLock is paused</string>
+    <string name="notif_paused_text">Resumes at %1$s</string>
+    <string name="notif_action_pause">Pause 1 hour</string>
+    <string name="notif_action_resume">Resume now</string>
+
+    <!-- App picker -->
+    <string name="picker_title">Add apps</string>
+    <string name="picker_suggested">Suggested</string>
+    <string name="picker_all">All apps</string>
+    <string name="picker_added">Added</string>
+    <string name="picker_confirm">Add %1$d apps</string>
+    <string name="picker_confirm_none">Select apps to limit</string>
+    <string name="picker_empty">No matching apps</string>
+    <string name="picker_loading">Loading apps…</string>
+
+    <!-- App details -->
+    <string name="detail_tab_today">Today</string>
+    <string name="detail_tab_week">This week</string>
+    <string name="detail_usage_time">Usage time</string>
+    <string name="detail_opens">Opens</string>
+    <string name="detail_vs_yesterday">vs. yesterday</string>
+    <string name="detail_vs_last_week">vs. last week</string>
+    <string name="detail_no_compare">Nothing to compare yet</string>
+    <string name="detail_avg_limit">Average time chosen</string>
+    <string name="detail_avg_session">Average per use</string>
+    <string name="detail_week_chart">Last 7 days</string>
+    <string name="detail_week_chart_desc">Bar chart of daily usage time for the last 7 days</string>
+    <string name="detail_lock_section">Limit</string>
+    <string name="detail_enabled">Limit this app</string>
+    <string name="detail_enabled_desc">When off, opening this app isn\'t limited</string>
+    <string name="detail_remove">Remove from list</string>
+    <string name="detail_remove_confirm_title">Remove \"%1$s\"?</string>
+    <string name="detail_remove_confirm_body">Opening this app won\'t be limited anymore. Its recorded stats are kept.</string>
+    <string name="detail_remove_action">Remove</string>
+    <string name="detail_stats_note">Usage time and opens come from the system\'s usage records; time chosen and length per use come from FocusLock.</string>
+
+    <!-- Overlay panel -->
+    <string name="overlay_pick_title">How long this time?</string>
+    <string name="overlay_custom_label">Custom minutes</string>
+    <string name="overlay_custom_suffix">min</string>
+    <string name="overlay_error_zero">Time can\'t be 0</string>
+    <string name="overlay_error_max">Up to 6 hours (360 minutes)</string>
+    <string name="overlay_error_empty">Choose or enter a time</string>
+    <string name="overlay_start">Start</string>
+    <string name="overlay_leave">Leave</string>
+    <string name="overlay_timeup_title">Time\'s up</string>
+    <string name="overlay_timeup_desc">You\'ve used \"%1$s\" for %2$s.</string>
+    <string name="overlay_go_home">Go to Home screen</string>
+    <string name="overlay_one_minute">1 minute left in \"%1$s\"</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_monitor">Protection status</string>
+    <string name="notif_channel_monitor_desc">Ongoing notification shown while FocusLock runs in the background</string>
+    <string name="notif_running_title">FocusLock is on</string>
+    <string name="notif_session_plan">You planned to use \"%1$s\" for %2$s</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_section_general">General</string>
+    <string name="settings_language">Language</string>
+    <string name="language_system">System default</string>
+    <string name="settings_section_personal">Reminders</string>
+    <string name="settings_section_time">Usage time</string>
+    <string name="settings_presets">Time choices</string>
+    <string name="settings_presets_desc">%1$s min, default %2$d min</string>
+    <string name="settings_presets_dialog_desc">The 3 times you can tap when opening a limited app. Tap the circle on the left to make one the default.</string>
+    <string name="settings_presets_error">Each must be 1–360 minutes, with no repeats</string>
+    <string name="settings_presets_default_a11y">Set as default</string>
+    <string name="settings_presets_reset">Restore defaults</string>
+    <string name="settings_vibrate">Vibrate with 1 minute left</string>
+    <string name="settings_vibrate_desc">Vibrate and show a message when a limited app has 1 minute left</string>
+    <string name="settings_section_system">System and permissions</string>
+    <string name="settings_permissions">Permission status</string>
+    <string name="settings_permissions_desc">Check usage access, appear on top, notifications and battery</string>
+    <string name="settings_samsung_guide">Samsung background setup guide</string>
+    <string name="settings_samsung_guide_desc">Keep FocusLock from sleeping or being closed</string>
+    <string name="settings_section_about">About</string>
+    <string name="settings_privacy">Privacy</string>
+    <string name="settings_privacy_body">FocusLock works only on this phone:\n\n• No internet permission; nothing is uploaded.\n• Usage access is only used to tell which app is open and to count usage time.\n• The app list and usage records are stored only in the app\'s private storage and excluded from cloud backup.\n• Uninstalling FocusLock deletes all of its data.</string>
+    <string name="settings_faq">FAQ</string>
+    <string name="settings_version">Version</string>
+    <string name="settings_credit">Credits</string>
+    <string name="settings_credit_body">The idea and design come from \"時間鎖\" (Time Lock) by 何同學</string>
+
+    <!-- Permission status and Samsung guide -->
+    <string name="guide_title">Keep FocusLock running</string>
+    <string name="guide_intro">FocusLock needs to know in the background which app you open. Samsung One UI puts apps that stay in the background to sleep, so the panel may not appear when you open a limited app. Please complete these steps:</string>
+    <string name="guide_step1_title">1. Ignore battery optimization</string>
+    <string name="guide_step1_body">Tap \"Allow\", then choose \"Allow\" in the system dialog.</string>
+    <string name="guide_step2_title">2. Set to \"Unrestricted\"</string>
+    <string name="guide_step2_body">Settings › Apps › FocusLock › Battery › choose \"Unrestricted\".</string>
+    <string name="guide_step2_action">Open app info</string>
+    <string name="guide_step3_title">3. Add to \"Never sleeping apps\"</string>
+    <string name="guide_step3_body">Settings › Battery › Background usage limits › Never sleeping apps › \"+\" at the top right › select FocusLock.\nOn the same page, consider turning off \"Put unused apps to sleep\".</string>
+    <string name="guide_step3_action">Open battery settings</string>
+    <string name="guide_step4_title">4. Lock it in Recents (optional)</string>
+    <string name="guide_step4_body">Open the Recents screen, tap the icon above FocusLock › \"Keep open\". \"Close all\" then won\'t close it.</string>
+    <string name="guide_done">Done</string>
+    <string name="faq_title">FAQ</string>
+    <string name="faq_q1">The panel doesn\'t appear when I open a limited app?</string>
+    <string name="faq_a1">Usually the system closed FocusLock in the background. On Samsung phones, follow the \"Samsung background setup guide\"; for other brands, see \"Not a Samsung phone?\" below. Then check that Home shows \"Protecting\".</string>
+    <string name="faq_q2">Does it use a lot of battery?</string>
+    <string name="faq_a2">FocusLock does nothing while the screen is off. With the screen on, it only reads the app switches since the last check (a very small system query). It checks more often on the Home screen so the panel covers an app as it opens, and slows down after 30 seconds there. The countdown notification updates once a second, only while you use a limited app.</string>
+    <string name="faq_q3">Does the time keep counting after I leave the app?</string>
+    <string name="faq_a3">Going to the Home screen ends the session. Briefly switching to another app (to share or pay, say) and coming back continues the same timer; after more than 3 minutes away, it starts over.</string>
+    <string name="faq_q4">Why are the numbers a bit different from Digital Wellbeing?</string>
+    <string name="faq_a4">They count opens differently: FocusLock counts staying in the same app continuously as one open.</string>
+    <string name="faq_q5">Not a Samsung phone?</string>
+    <string name="faq_a5">Each brand closes background apps differently. Find FocusLock in the system settings:\n• Xiaomi / Redmi / POCO: turn on \"Autostart\", set battery saver to \"No restrictions\", and allow \"Display pop-up windows\" and \"Display pop-up windows while running in the background\".\n• OPPO / realme / OnePlus: turn on \"Allow auto launch\" and \"Allow background activity\".\n• vivo: allow \"High background power consumption\" under Battery and turn on \"Autostart\".\n• Pixel and others: set battery usage to \"Unrestricted\".\nWhen done, Home should show \"Protecting\".</string>
+    <string name="faq_q6">Why isn\'t the app behind the panel blurred sometimes?</string>
+    <string name="faq_a6">On Android 12 and later, power saving mode turns off window blur, and some phones don\'t support it at all. FocusLock then covers the app behind with a darker scrim instead.</string>
+</resources>

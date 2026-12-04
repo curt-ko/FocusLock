@@ -14,6 +14,7 @@ import tw.focuslock.app.data.FocusLockStore
 import tw.focuslock.app.data.UsageStatsRepository
 import tw.focuslock.app.monitor.BootReceiver
 import tw.focuslock.app.monitor.Notifications
+import tw.focuslock.app.util.AppLanguage
 
 /** Holds the app-wide singletons (manual DI: three objects do not need a framework). */
 class FocusLockApp : Application() {
@@ -32,6 +33,10 @@ class FocusLockApp : Application() {
   val isMainProfile: Boolean by lazy {
     val users = getSystemService(UserManager::class.java)
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) !users.isProfile else users.isSystemUser
+  }
+
+  override fun attachBaseContext(base: Context) {
+    super.attachBaseContext(AppLanguage.wrap(base))
   }
 
   override fun onCreate() {
