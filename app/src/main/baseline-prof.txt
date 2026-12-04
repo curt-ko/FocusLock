@@ -1,0 +1,10 @@
+# Startup and hot-path rules for this app. The Compose, Navigation 3 and Material libraries
+# ship their own baseline profiles; profileinstaller compiles all of them ahead of time.
+HSPLtw/focuslock/app/FocusLockApp;->**(**)**
+HSPLtw/focuslock/app/MainActivity;->**(**)**
+HSPLtw/focuslock/app/ui/**;->**(**)**
+HSPLtw/focuslock/app/data/**;->**(**)**
+HSPLtw/focuslock/app/monitor/**;->**(**)**
+HSPLtw/focuslock/app/overlay/**;->**(**)**
+HSPLtw/focuslock/app/util/**;->**(**)**
+Ltw/focuslock/app/**;

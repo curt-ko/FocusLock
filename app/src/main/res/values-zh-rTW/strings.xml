@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 繁體中文（台灣）。與預設 values/strings.xml 相同。 -->
+<resources>
+    <string name="app_name">FocusLock</string>
+    <string name="app_slogan">手機沒有那麼好玩</string>
+
+    <!-- 共用 -->
+    <string name="action_back">返回</string>
+    <string name="action_cancel">取消</string>
+    <string name="action_ok">確定</string>
+    <string name="action_save">儲存</string>
+    <string name="profile_not_supported">FocusLock 只能在主要使用者中使用，雙開或安全資料夾裡的版本不會運作。</string>
+    <string name="action_settings">設定</string>
+    <string name="action_search">搜尋 App</string>
+    <string name="action_clear">清除</string>
+    <string name="minutes_short">%1$d 分鐘</string>
+    <string name="hours_minutes">%1$d 小時 %2$d 分鐘</string>
+    <string name="hours_only">%1$d 小時</string>
+    <string name="less_than_minute">不到 1 分鐘</string>
+    <string name="times_count">%1$d 次</string>
+
+    <!-- 首次啟動與權限 -->
+    <string name="onboarding_title">歡迎使用 FocusLock</string>
+    <string name="onboarding_body">替容易讓你分心的 App 加上使用時間限制。每次打開都先決定要用多久，時間到了就提醒你離開。</string>
+    <string name="onboarding_privacy">所有資料只存在這支手機裡。FocusLock 沒有網路權限，不會上傳任何資料。</string>
+    <string name="onboarding_permissions">需要的權限</string>
+    <string name="onboarding_permissions_desc">依序開啟以下項目，FocusLock 才能正常運作。</string>
+    <string name="perm_usage_title">使用情況存取權</string>
+    <string name="perm_usage_desc">用來得知目前開啟的是哪個 App，並計算使用時間。</string>
+    <string name="perm_overlay_title">顯示在其他 App 上層</string>
+    <string name="perm_overlay_desc">打開受限 App 時，顯示「要用多久」與「時間到了」面板。</string>
+    <string name="perm_notification_title">通知</string>
+    <string name="perm_notification_desc">在通知列顯示守護狀態與剩餘時間倒數。</string>
+    <string name="perm_battery_title">不受電池最佳化限制</string>
+    <string name="perm_battery_desc">避免系統的省電功能（例如三星「休眠應用程式」）把 FocusLock 關掉。非常重要。</string>
+    <string name="perm_required">必要</string>
+    <string name="perm_recommended">建議</string>
+    <string name="perm_granted">已允許</string>
+    <string name="perm_grant">允許</string>
+    <string name="onboarding_start">開始使用</string>
+    <string name="onboarding_need_required">請先開啟兩項必要權限</string>
+
+    <!-- 首頁 -->
+    <string name="home_title">FocusLock</string>
+    <string name="home_status_ok">守護中</string>
+    <string name="home_status_ok_desc">打開清單中的 App 時，會先請你決定使用時間。</string>
+    <string name="home_status_paused">已暫停守護</string>
+    <string name="home_status_paused_desc">目前不會攔截任何 App。</string>
+    <string name="home_status_problem">需要處理</string>
+    <string name="home_status_problem_desc">缺少權限，FocusLock 目前無法運作。點這裡修正。</string>
+    <string name="home_status_battery">建議：讓 FocusLock 不被休眠</string>
+    <string name="home_status_battery_desc">手機的省電功能可能會讓 FocusLock 在背景停止。點這裡設定。</string>
+    <string name="home_master_switch">啟用 FocusLock</string>
+    <string name="home_today">今天</string>
+    <string name="home_today_usage">使用時間</string>
+    <string name="home_today_opens">開啟次數</string>
+    <string name="home_list_title">受限制的 App</string>
+    <string name="home_list_desc">打開這些 App 時，需要先選擇使用時間</string>
+    <string name="home_app_summary">今天 %1$s · 開啟 %2$d 次</string>
+    <string name="home_add_app">新增 App</string>
+    <string name="home_empty_title">還沒有受限制的 App</string>
+    <string name="home_empty_desc">把容易一滑就停不下來的 App 加進來。之後每次打開，都要先決定使用時間。</string>
+    <string name="home_detail_placeholder">選擇一個 App 查看使用詳情</string>
+    <string name="app_uninstalled">（已解除安裝）</string>
+
+    <!-- 暫時關閉 -->
+    <string name="pause_title">暫時關閉</string>
+    <string name="pause_dialog_title">暫時關閉多久？</string>
+    <string name="pause_dialog_desc">這段時間打開受限 App 不會被攔截，時間到自動恢復。</string>
+    <string name="pause_until_tonight">到今天結束</string>
+    <string name="pause_active_title">暫時關閉中</string>
+    <string name="pause_active_desc">%1$s 自動恢復，打開受限 App 不會被攔截。</string>
+    <string name="pause_resume_now">立即恢復</string>
+    <string name="notif_paused_title">FocusLock 暫時關閉中</string>
+    <string name="notif_paused_text">%1$s 自動恢復</string>
+    <string name="notif_action_pause">暫停 1 小時</string>
+    <string name="notif_action_resume">立即恢復</string>
+
+    <!-- 選擇 App -->
+    <string name="picker_title">新增 App</string>
+    <string name="picker_suggested">建議限制</string>
+    <string name="picker_all">所有 App</string>
+    <string name="picker_added">已加入</string>
+    <string name="picker_confirm">加入 %1$d 個 App</string>
+    <string name="picker_confirm_none">選擇要限制的 App</string>
+    <string name="picker_empty">找不到符合的 App</string>
+    <string name="picker_loading">正在讀取 App 清單…</string>
+
+    <!-- App 詳情 -->
+    <string name="detail_tab_today">今天</string>
+    <string name="detail_tab_week">本週</string>
+    <string name="detail_usage_time">使用時間</string>
+    <string name="detail_opens">開啟次數</string>
+    <string name="detail_vs_yesterday">與昨天相比</string>
+    <string name="detail_vs_last_week">與上週相比</string>
+    <string name="detail_no_compare">沒有可比較的資料</string>
+    <string name="detail_avg_limit">平均設定時間</string>
+    <string name="detail_avg_session">平均每次使用</string>
+    <string name="detail_week_chart">最近 7 天</string>
+    <string name="detail_week_chart_desc">最近 7 天每天的使用時間長條圖</string>
+    <string name="detail_lock_section">鎖定方式</string>
+    <string name="detail_enabled">啟用限制</string>
+    <string name="detail_enabled_desc">關閉後打開這個 App 不會被攔截</string>
+    <string name="detail_remove">從清單中移除</string>
+    <string name="detail_remove_confirm_title">要移除「%1$s」嗎？</string>
+    <string name="detail_remove_confirm_body">移除後打開這個 App 不會再被攔截，已記錄的統計會保留。</string>
+    <string name="detail_remove_action">移除</string>
+    <string name="detail_stats_note">使用時間與開啟次數來自系統的使用情況紀錄；設定時間與每次使用長度來自 FocusLock。</string>
+
+    <!-- 懸浮面板 -->
+    <string name="overlay_pick_title">這次要用多久？</string>
+    <string name="overlay_custom_label">自訂分鐘數</string>
+    <string name="overlay_custom_suffix">分鐘</string>
+    <string name="overlay_error_zero">時間不能是 0</string>
+    <string name="overlay_error_max">最長 6 小時（360 分鐘）</string>
+    <string name="overlay_error_empty">請選擇或輸入一個時間</string>
+    <string name="overlay_start">開始使用</string>
+    <string name="overlay_leave">離開</string>
+    <string name="overlay_timeup_title">時間到了</string>
+    <string name="overlay_timeup_desc">你已使用「%1$s」%2$s。</string>
+    <string name="overlay_go_home">回到主畫面</string>
+    <string name="overlay_one_minute">「%1$s」還剩 1 分鐘</string>
+
+    <!-- 通知 -->
+    <string name="notif_channel_monitor">守護狀態</string>
+    <string name="notif_channel_monitor_desc">FocusLock 在背景運作時顯示的常駐通知</string>
+    <string name="notif_running_title">FocusLock 啟動中</string>
+    <string name="notif_session_plan">本次你預計使用「%1$s」%2$s</string>
+
+    <!-- 設定 -->
+    <string name="settings_title">設定</string>
+    <string name="settings_section_personal">提醒</string>
+    <string name="settings_section_time">使用時間</string>
+    <string name="settings_presets">時間選項</string>
+    <string name="settings_presets_desc">%1$s 分鐘，預設 %2$d 分鐘</string>
+    <string name="settings_presets_dialog_desc">打開受限 App 時可以直接點選的 3 個時間。點左邊的圓圈設為預設選取。</string>
+    <string name="settings_presets_error">每個都要是 1～360 分鐘，且不可重複</string>
+    <string name="settings_presets_default_a11y">設為預設</string>
+    <string name="settings_presets_reset">恢復預設值</string>
+    <string name="settings_vibrate">剩 1 分鐘時震動提醒</string>
+    <string name="settings_vibrate_desc">受限 App 只剩 1 分鐘時震動並顯示提示</string>
+    <string name="settings_section_system">系統與權限</string>
+    <string name="settings_permissions">權限狀態</string>
+    <string name="settings_permissions_desc">檢查使用情況、上層顯示、通知與電池設定</string>
+    <string name="settings_samsung_guide">三星手機背景設定教學</string>
+    <string name="settings_samsung_guide_desc">避免 FocusLock 被休眠或自動關閉</string>
+    <string name="settings_section_about">關於</string>
+    <string name="settings_privacy">隱私說明</string>
+    <string name="settings_privacy_body">FocusLock 只在這支手機上運作：\n\n• 沒有網路權限，不會上傳任何資料。\n• 使用情況存取權只用來判斷目前開啟的 App 並計算使用時間。\n• 受限清單與使用紀錄只儲存在 App 的私人空間，並排除雲端備份。\n• 解除安裝 FocusLock，所有資料會一併刪除。</string>
+    <string name="settings_faq">常見問題</string>
+    <string name="settings_version">版本</string>
+    <string name="settings_credit">致謝</string>
+    <string name="settings_credit_body">想法與程式設計來源於何同學的「時間鎖」</string>
+
+    <!-- 權限狀態與三星教學 -->
+    <string name="guide_title">讓 FocusLock 穩定運作</string>
+    <string name="guide_intro">FocusLock 需要在背景得知你打開了哪個 App。三星 One UI 會讓長時間在背景的 App 進入休眠，導致打開受限 App 時沒有跳出面板。請完成以下設定：</string>
+    <string name="guide_step1_title">1. 不受電池最佳化限制</string>
+    <string name="guide_step1_body">點「允許」後，在系統對話框選擇「允許」。</string>
+    <string name="guide_step2_title">2. 設為「不受限制」</string>
+    <string name="guide_step2_body">設定 › 應用程式 › FocusLock › 電池 › 選擇「不受限制」。</string>
+    <string name="guide_step2_action">開啟 App 資訊</string>
+    <string name="guide_step3_title">3. 加入「永不休眠的應用程式」</string>
+    <string name="guide_step3_body">設定 › 電池 › 背景使用限制 › 永不休眠的應用程式 › 右上角「＋」› 勾選 FocusLock。\n同一頁建議關閉「將未使用的應用程式設為休眠」。</string>
+    <string name="guide_step3_action">開啟電池設定</string>
+    <string name="guide_step4_title">4. 在最近使用畫面鎖定（選用）</string>
+    <string name="guide_step4_body">開啟最近使用的 App 畫面，點 FocusLock 上方的圖示 ›「保持開啟」，按「全部關閉」時就不會關掉它。</string>
+    <string name="guide_done">已完成</string>
+    <string name="faq_title">常見問題</string>
+    <string name="faq_q1">打開受限 App 沒有跳出面板？</string>
+    <string name="faq_a1">通常是 FocusLock 在背景被系統關閉。三星手機請完成「三星手機背景設定教學」，其他品牌請看下方「不是三星手機，要怎麼設定？」，並確認首頁顯示「守護中」。</string>
+    <string name="faq_q2">會不會很耗電？</string>
+    <string name="faq_a2">螢幕關閉時 FocusLock 完全不運作。螢幕開啟時只讀取「上次之後」新的 App 切換紀錄（一次很小的系統查詢），在主畫面查得比較勤，好在 App 打開的瞬間蓋上面板；在主畫面停留 30 秒後就放慢。計時中的通知每秒更新一次，只在使用受限 App 時進行。</string>
+    <string name="faq_q3">離開 App 後時間還會繼續算嗎？</string>
+    <string name="faq_a3">回到主畫面就會結束這次使用。只是暫時切到其他 App（例如分享、付款）再回來，會延續原本的計時；離開超過 3 分鐘則重新開始。</string>
+    <string name="faq_q4">為什麼統計數字和系統「數位健康」有些微差異？</string>
+    <string name="faq_a4">兩者計算開啟次數的方式不同，FocusLock 把連續停留在同一個 App 視為一次開啟。</string>
+    <string name="faq_q5">不是三星手機，要怎麼設定？</string>
+    <string name="faq_a5">各品牌關閉背景 App 的方式不同，請在系統設定找到 FocusLock：\n• 小米／紅米／POCO：開啟「自動啟動」，省電策略選「無限制」，並允許「顯示懸浮視窗」與「在背景時顯示彈出視窗」。\n• OPPO／realme／OnePlus：開啟「允許自動啟動」與「允許背景活動」。\n• vivo：電池中允許「背景高耗電」，並開啟「自動啟動」。\n• Pixel 與其他手機：電池使用量設為「不受限制」。\n設定完成後，首頁應顯示「守護中」。</string>
+    <string name="faq_q6">背後的 App 有時候沒有模糊？</string>
+    <string name="faq_a6">Android 12 以上的手機在省電模式下會關閉視窗模糊，有些手機預設就不支援；這時 FocusLock 會改用較深的遮罩蓋住背後的 App。</string>
+</resources>

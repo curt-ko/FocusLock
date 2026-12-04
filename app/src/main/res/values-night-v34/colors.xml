@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dynamic color background token (Android 14+, dark). -->
+    <color name="window_background">@android:color/system_background_dark</color>
+</resources>

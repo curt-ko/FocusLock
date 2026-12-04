@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Time ring with the remaining slice: flat, single-color glyph in the style of Android system apps. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path
+        android:strokeColor="@color/launcher_foreground"
+        android:strokeWidth="5.5"
+        android:pathData="M54,32 A22,22 0 1 1 54,76 A22,22 0 1 1 54,32" />
+    <path
+        android:fillColor="@color/launcher_foreground"
+        android:pathData="M54,54 L54,40.5 A13.5,13.5 0 0 1 65.69,60.75 Z" />
+</vector>

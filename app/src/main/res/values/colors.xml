@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Static fallback background; Android 12+ follows the phone theme (values-v31, values-v34). -->
+    <color name="window_background">#FFF9F9FF</color>
+    <color name="launcher_background">#FFF2F5FC</color>
+    <color name="launcher_foreground">#FF1A73E8</color>
+</resources>
