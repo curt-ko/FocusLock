@@ -7,7 +7,9 @@
 
 ## 下載與安裝
 
-到 [Releases](../../releases) 下載最新的 `FocusLock-v1.1.0.apk`。
+到 [Releases](../../releases) 下載最新的 `FocusLock-v1.2.0.apk`。
+
+> 從 v1.2.0 起改用正式簽署金鑰。裝過 v1.0.0 或 v1.1.0 的話，請先解除安裝舊版再安裝（受限 App 清單與時間選項需要重新設定）。
 
 **方法 A：直接安裝**
 1. 把 APK 傳到手機（或直接用手機下載）。
@@ -17,7 +19,7 @@
 **方法 B：用傳輸線（adb）**
 1. 手機：設定 › 關於手機 › 軟體資訊 › 連點「版本號碼」7 次 › 回到設定 › 開發人員選項 › 開啟「USB 偵錯」。
 2. 接上電腦，手機上允許這台電腦。
-3. 執行：`adb install -r --user 0 FocusLock-v1.1.0.apk`
+3. 執行：`adb install -r --user 0 FocusLock-v1.2.0.apk`
    （三星手機建議加 `--user 0`：不加的話 adb 會一併裝進「雙開通訊軟體」與安全資料夾；裝在那裡的那一份會自動隱藏、不運作。）
 
 **第一次開啟**：依畫面開啟「使用情況存取權」與「顯示在其他 App 上層」。
@@ -74,7 +76,7 @@
 ./gradlew assembleDebug testDebugUnitTest lintDebug
 ```
 
-Release 版（`assembleRelease`）預設用本機的 debug 金鑰簽署；要自己發布時請換成自己的簽署金鑰。
+Release 版（`assembleRelease`）會用 `keystore.properties` 指定的金鑰簽署（格式見 `keystore.properties.example`，此檔不會進 git）；沒有這個檔案時改用本機的 debug 金鑰，方便自己編譯試用。
 
 - `monitor/SessionEngine.kt`：計時規則（純 Kotlin，有單元測試）
 - `monitor/MonitorService.kt`：前景服務、輪詢、通知

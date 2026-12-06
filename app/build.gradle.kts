@@ -1,8 +1,19 @@
+import java.util.Properties
+
 plugins {
   alias(libs.plugins.android.application)
   alias(libs.plugins.compose.compiler)
   alias(libs.plugins.kotlin.serialization)
 }
+
+/**
+ * Release signing key, read from keystore.properties in the project root (never committed).
+ * See keystore.properties.example. Without it, release builds fall back to the debug key so
+ * anyone can still build and try the app.
+ */
+val releaseSigning: Properties? = rootProject.file("keystore.properties")
+  .takeIf { it.isFile }
+  ?.let { f -> Properties().apply { f.inputStream().use { load(it) } } }
 
 android {
   namespace = "tw.focuslock.app"
@@ -15,8 +26,8 @@ android {
     minSdk = 26
     // Android 16 (One UI 8).
     targetSdk = 36
-    versionCode = 2
-    versionName = "1.1.0"
+    versionCode = 3
+    versionName = "1.2.0"
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
 
@@ -25,15 +36,25 @@ android {
     localeFilters += listOf("zh-rTW", "en")
   }
 
+  signingConfigs {
+    if (releaseSigning != null) {
+      create("release") {
+        storeFile = file(releaseSigning.getProperty("storeFile").replaceFirst("~", System.getProperty("user.home")))
+        storePassword = releaseSigning.getProperty("storePassword")
+        keyAlias = releaseSigning.getProperty("keyAlias")
+        keyPassword = releaseSigning.getProperty("keyPassword") ?: releaseSigning.getProperty("storePassword")
+      }
+    }
+  }
+
   buildTypes {
     release {
       // R8 full mode: shrink, optimize and obfuscate code, then shrink resources.
       isMinifyEnabled = true
       isShrinkResources = true
       proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-      // Signed with the local debug key so it can be side-loaded on your own phone.
-      // Replace with a real signing config before distributing.
-      signingConfig = signingConfigs.getByName("debug")
+      // The release key when keystore.properties exists, otherwise the local debug key.
+      signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
     }
   }
 
