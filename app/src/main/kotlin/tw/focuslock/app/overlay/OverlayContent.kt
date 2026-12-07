@@ -16,7 +16,12 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.exclude
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardActions
@@ -29,6 +34,8 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -36,6 +43,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
@@ -62,10 +70,15 @@ fun OverlayContent(request: OverlayRequest, env: OverlayEnv, actions: OverlayAct
     val scheme = MaterialTheme.colorScheme
     // The scrim behind the card is the window's own background (see OverlayController), so it
     // can fade with the blur frame by frame.
+    // Make room for the keyboard only while our own minutes field is being typed in. The
+    // keyboard of the app underneath (still closing, or reported to this window by One UI)
+    // would otherwise push the card up although no keyboard is shown over it.
+    var typing by remember { mutableStateOf(false) }
     Box(
       Modifier
         .fillMaxSize()
-        .safeDrawingPadding()
+        .windowInsetsPadding(WindowInsets.safeDrawing.exclude(WindowInsets.ime))
+        .then(if (typing) Modifier.imePadding() else Modifier)
         .verticalScroll(rememberScrollState()),
       contentAlignment = Alignment.Center,
     ) {
@@ -86,7 +99,7 @@ fun OverlayContent(request: OverlayRequest, env: OverlayEnv, actions: OverlayAct
           label = "overlay",
         ) { target ->
           when (target) {
-            is OverlayRequest.AskDuration -> AskDuration(target.packageName, env, actions)
+            is OverlayRequest.AskDuration -> AskDuration(target.packageName, env, actions) { typing = it }
             is OverlayRequest.TimeUp -> TimeUp(target, actions)
           }
         }
@@ -119,7 +132,13 @@ private fun Header(packageName: String, title: String, body: String? = null) {
 }
 
 @Composable
-private fun AskDuration(packageName: String, env: OverlayEnv, actions: OverlayActions) {
+private fun AskDuration(
+  packageName: String,
+  env: OverlayEnv,
+  actions: OverlayActions,
+  onTyping: (Boolean) -> Unit,
+) {
+  DisposableEffect(Unit) { onDispose { onTyping(false) } }
   val choices = env.settings.quickChoices
   var selected by rememberSaveable(packageName) { mutableIntStateOf(env.settings.defaultChoice) }
   var custom by rememberSaveable(packageName) { mutableStateOf("") }
@@ -169,7 +188,7 @@ private fun AskDuration(packageName: String, env: OverlayEnv, actions: OverlayAc
       supportingText = error?.let { { Text(stringResource(it)) } },
       keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Done),
       keyboardActions = KeyboardActions(onDone = { submit() }),
-      modifier = Modifier.fillMaxWidth(),
+      modifier = Modifier.fillMaxWidth().onFocusChanged { onTyping(it.isFocused) },
     )
     Spacer(Modifier.height(20.dp))
     Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
