@@ -3,6 +3,7 @@ package tw.focuslock.app.util
 import android.Manifest
 import android.annotation.SuppressLint
 import android.app.AppOpsManager
+import android.app.NotificationManager
 import android.content.ActivityNotFoundException
 import android.content.ComponentName
 import android.content.Context
@@ -21,6 +22,8 @@ data class PermissionState(
   val overlay: Boolean = false,
   val notifications: Boolean = false,
   val batteryUnrestricted: Boolean = false,
+  /** Android 16+: the countdown may show as a Live Update (status bar chip, One UI Now Bar). */
+  val liveUpdates: Boolean = true,
 ) {
   val requiredGranted: Boolean get() = usageAccess && overlay
 }
@@ -32,6 +35,7 @@ object Permissions {
     overlay = canDrawOverlays(context),
     notifications = hasNotifications(context),
     batteryUnrestricted = isIgnoringBatteryOptimizations(context),
+    liveUpdates = canPostLiveUpdates(context),
   )
 
   fun hasUsageAccess(context: Context): Boolean {
@@ -55,6 +59,12 @@ object Permissions {
   fun hasNotifications(context: Context): Boolean =
     Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
       ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
+
+  /** Live Updates exist from Android 16; the user can turn them off per app (One UI: 即時通知). */
+  val supportsLiveUpdates: Boolean get() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA
+
+  fun canPostLiveUpdates(context: Context): Boolean =
+    !supportsLiveUpdates || context.getSystemService(NotificationManager::class.java)?.canPostPromotedNotifications() != false
 
   fun isIgnoringBatteryOptimizations(context: Context): Boolean =
     context.getSystemService(PowerManager::class.java)?.isIgnoringBatteryOptimizations(context.packageName) == true
@@ -89,6 +99,14 @@ object Permissions {
 
   fun appNotificationSettingsIntent(context: Context) =
     Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
+
+  /** The system page with this app's Live Update switch, else its notification settings. */
+  fun liveUpdateIntents(context: Context): List<Intent> = buildList {
+    if (supportsLiveUpdates) {
+      add(Intent(Settings.ACTION_APP_NOTIFICATION_PROMOTION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName))
+    }
+    add(appNotificationSettingsIntent(context))
+  }
 
   /** Starts the first intent that resolves. */
   fun launchFirst(context: Context, intents: List<Intent>) {

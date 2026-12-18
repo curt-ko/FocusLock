@@ -147,6 +147,7 @@ fun HomeScreen(
             pausedUntil = config.settings.pausedUntil,
             requiredOk = permissions.requiredGranted,
             batteryOk = permissions.batteryUnrestricted,
+            liveOk = !permissions.notifications || permissions.liveUpdates,
             running = running || config.apps.none { it.enabled },
             onMasterChange = vm::setMasterEnabled,
             onPause = vm::pauseUntil,
@@ -190,6 +191,7 @@ private fun StatusCard(
   pausedUntil: Long,
   requiredOk: Boolean,
   batteryOk: Boolean,
+  liveOk: Boolean,
   running: Boolean,
   onMasterChange: (Boolean) -> Unit,
   onPause: (Long) -> Unit,
@@ -219,6 +221,7 @@ private fun StatusCard(
     )
     !requiredOk || !running -> Look(Icons.Filled.Warning, scheme.errorContainer, scheme.onErrorContainer, stringResource(R.string.home_status_problem), stringResource(R.string.home_status_problem_desc), true)
     !batteryOk -> Look(Icons.Filled.Warning, scheme.tertiaryContainer, scheme.onTertiaryContainer, stringResource(R.string.home_status_battery), stringResource(R.string.home_status_battery_desc), true)
+    !liveOk -> Look(Icons.Filled.Info, scheme.tertiaryContainer, scheme.onTertiaryContainer, stringResource(R.string.home_status_live), stringResource(R.string.home_status_live_desc), true)
     else -> Look(Icons.Filled.CheckCircle, scheme.primaryContainer, scheme.onPrimaryContainer, stringResource(R.string.home_status_ok), stringResource(R.string.home_status_ok_desc), false)
   }
   Surface(

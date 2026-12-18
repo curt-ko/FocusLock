@@ -32,6 +32,7 @@ import tw.focuslock.app.R
 
 private val FAQ = listOf(
   R.string.faq_q1 to R.string.faq_a1,
+  R.string.faq_q7 to R.string.faq_a7,
   R.string.faq_q2 to R.string.faq_a2,
   R.string.faq_q3 to R.string.faq_a3,
   R.string.faq_q4 to R.string.faq_a4,

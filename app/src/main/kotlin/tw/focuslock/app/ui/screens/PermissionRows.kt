@@ -29,7 +29,7 @@ import tw.focuslock.app.R
 import tw.focuslock.app.util.PermissionState
 import tw.focuslock.app.util.Permissions
 
-/** The four things the app needs, each with its state and a one-tap fix. */
+/** What the app needs, each with its state and a one-tap fix. */
 @Composable
 fun PermissionList(state: PermissionState, onChanged: () -> Unit, modifier: Modifier = Modifier) {
   val context = LocalContext.current
@@ -69,6 +69,23 @@ fun PermissionList(state: PermissionState, onChanged: () -> Unit, modifier: Modi
           }
         },
       )
+      if (Permissions.supportsLiveUpdates) {
+        HorizontalDivider(Modifier.padding(horizontal = 20.dp))
+        PermissionRow(
+          title = stringResource(R.string.perm_live_title),
+          body = stringResource(R.string.perm_live_desc),
+          badge = stringResource(R.string.perm_recommended),
+          // Without the notification permission there is nothing to promote: fix that first.
+          granted = state.notifications && state.liveUpdates,
+          onGrant = {
+            if (!state.notifications && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+              notificationLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+            } else {
+              Permissions.launchFirst(context, Permissions.liveUpdateIntents(context))
+            }
+          },
+        )
+      }
       HorizontalDivider(Modifier.padding(horizontal = 20.dp))
       PermissionRow(
         title = stringResource(R.string.perm_battery_title),

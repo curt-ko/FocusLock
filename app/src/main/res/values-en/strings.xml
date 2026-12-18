@@ -31,6 +31,8 @@
     <string name="perm_overlay_desc">Shows the \"How long?\" and \"Time\'s up\" panels when you open a limited app.</string>
     <string name="perm_notification_title">Notifications</string>
     <string name="perm_notification_desc">Shows the protection status and a countdown of the time left.</string>
+    <string name="perm_live_title">Live notifications</string>
+    <string name="perm_live_desc">Shows the time left in the status bar and on the lock screen. When off, the countdown stays in the notification shade. On Samsung phones, also check that FocusLock is on in Settings → Notifications → Live notifications.</string>
     <string name="perm_battery_title">Ignore battery optimization</string>
     <string name="perm_battery_desc">Keeps power saving (such as Samsung\'s \"Sleeping apps\") from closing FocusLock. Very important.</string>
     <string name="perm_required">Required</string>
@@ -49,6 +51,8 @@
     <string name="home_status_problem_desc">A permission is missing, so FocusLock can\'t work. Tap to fix.</string>
     <string name="home_status_battery">Tip: keep FocusLock from sleeping</string>
     <string name="home_status_battery_desc">Power saving may stop FocusLock in the background. Tap to set up.</string>
+    <string name="home_status_live">Tip: turn on live notifications</string>
+    <string name="home_status_live_desc">Live notifications are off for FocusLock, so the countdown is not in the status bar. Tap to set up.</string>
     <string name="home_master_switch">Enable FocusLock</string>
     <string name="home_today">Today</string>
     <string name="home_today_usage">Usage time</string>
@@ -181,4 +185,6 @@
     <string name="faq_a5">Each brand closes background apps differently. Find FocusLock in the system settings:\n• Xiaomi / Redmi / POCO: turn on \"Autostart\", set battery saver to \"No restrictions\", and allow \"Display pop-up windows\" and \"Display pop-up windows while running in the background\".\n• OPPO / realme / OnePlus: turn on \"Allow auto launch\" and \"Allow background activity\".\n• vivo: allow \"High background power consumption\" under Battery and turn on \"Autostart\".\n• Pixel and others: set battery usage to \"Unrestricted\".\nWhen done, Home should show \"Protecting\".</string>
     <string name="faq_q6">Why isn\'t the app behind the panel blurred sometimes?</string>
     <string name="faq_a6">On Android 12 and later, power saving mode turns off window blur, and some phones don\'t support it at all. FocusLock then covers the app behind with a darker scrim instead.</string>
+    <string name="faq_q7">The countdown is missing from the status bar?</string>
+    <string name="faq_a7">On Samsung phones, go to Settings → Notifications → Live notifications and turn on FocusLock. FocusLock can\'t read this switch, so the app may show \"Allowed\" even when it is off. You may need to turn it on again after reinstalling.\nOn other phones with Android 16 or later, allow live notifications in FocusLock\'s notification settings. Android 15 and earlier don\'t have this feature; the countdown is in the notification shade.</string>
 </resources>

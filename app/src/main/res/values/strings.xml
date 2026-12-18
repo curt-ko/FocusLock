@@ -32,6 +32,8 @@
     <string name="perm_overlay_desc">打開受限 App 時，顯示「要用多久」與「時間到了」面板。</string>
     <string name="perm_notification_title">通知</string>
     <string name="perm_notification_desc">在通知列顯示守護狀態與剩餘時間倒數。</string>
+    <string name="perm_live_title">即時通知</string>
+    <string name="perm_live_desc">讓剩餘時間顯示在狀態列和鎖定畫面的 Now Bar。關掉時倒數只會留在通知欄裡。三星手機請另外確認「設定 → 通知 → 即時通知」已開啟 FocusLock。</string>
     <string name="perm_battery_title">不受電池最佳化限制</string>
     <string name="perm_battery_desc">避免系統的省電功能（例如三星「休眠應用程式」）把 FocusLock 關掉。非常重要。</string>
     <string name="perm_required">必要</string>
@@ -51,6 +53,8 @@
     <string name="home_status_problem_desc">缺少權限，FocusLock 目前無法運作。點這裡修正。</string>
     <string name="home_status_battery">建議：讓 FocusLock 不被休眠</string>
     <string name="home_status_battery_desc">手機的省電功能可能會讓 FocusLock 在背景停止。點這裡設定。</string>
+    <string name="home_status_live">建議：開啟即時通知</string>
+    <string name="home_status_live_desc">FocusLock 的即時通知被關掉了，狀態列看不到倒數。點這裡設定。</string>
     <string name="home_master_switch">啟用 FocusLock</string>
     <string name="home_today">今天</string>
     <string name="home_today_usage">使用時間</string>
@@ -186,4 +190,6 @@
     <string name="faq_a5">各品牌關閉背景 App 的方式不同，請在系統設定找到 FocusLock：\n• 小米／紅米／POCO：開啟「自動啟動」，省電策略選「無限制」，並允許「顯示懸浮視窗」與「在背景時顯示彈出視窗」。\n• OPPO／realme／OnePlus：開啟「允許自動啟動」與「允許背景活動」。\n• vivo：電池中允許「背景高耗電」，並開啟「自動啟動」。\n• Pixel 與其他手機：電池使用量設為「不受限制」。\n設定完成後，首頁應顯示「守護中」。</string>
     <string name="faq_q6">背後的 App 有時候沒有模糊？</string>
     <string name="faq_a6">Android 12 以上的手機在省電模式下會關閉視窗模糊，有些手機預設就不支援；這時 FocusLock 會改用較深的遮罩蓋住背後的 App。</string>
+    <string name="faq_q7">狀態列的倒數不見了？</string>
+    <string name="faq_a7">三星手機請到「設定 → 通知 → 即時通知」，把 FocusLock 打開。這個開關 FocusLock 讀不到，所以就算關著，App 裡也可能顯示「已允許」。重新安裝後可能需要再開一次。\n其他 Android 16 以上的手機，請在 FocusLock 的通知設定裡允許即時通知。Android 15 以下沒有這個功能，倒數會顯示在通知欄。</string>
 </resources>
